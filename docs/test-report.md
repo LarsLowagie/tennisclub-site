@@ -28,8 +28,8 @@ go live, and later by whoever improves it.
 
 ## The release check
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
+- **Device and browser:** a Windows laptop with a Chromium browser, on its normal internet connection. This was a check in lab conditions, by the AI assistant that helped build the site, on 26 December 2026.
+- **What we found with the keyboard only, and at phone width:** both tasks can be done on the live site with the keyboard only, and every stop has a visible ring. In a window 390 px wide, no page scrolls sideways.
 - **Our decision:** TODO: release, release with a named follow-up, or hold
 
 ## Not tested yet

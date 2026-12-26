@@ -17,7 +17,7 @@
 
 - **We chose:** a map from OpenStreetMap on the Contact page.
 - **What we installed, and where its settings are:** no package. OpenStreetMap's own embed is in `src/app/(site)/contact/page.tsx`, with the place in its address.
-- **How we checked that it does what we expected:** @MAP@
+- **How we checked that it does what we expected:** on 26 December 2026 the live Contact page showed the map, with the marker on the Blaarmeersen sports park, in a window 390 px wide.
 
 ## Why
 

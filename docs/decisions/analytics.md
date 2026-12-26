@@ -17,7 +17,7 @@
 
 - **We chose:** Vercel Web Analytics.
 - **What we installed, and where its settings are:** the starter already had the package. We switched Web Analytics on for the project in Vercel and set `NEXT_PUBLIC_ANALYTICS` to `vercel` for production. The code is in `src/lib/analytics.ts`.
-- **How we checked that it does what we expected:** @ANALYTICS@
+- **How we checked that it does what we expected:** on 26 December 2026 the live Contact page sent its page view and got the answer 200, and Vercel counted 23 page views that day. All of them were our own test.
 
 ## Why
 
