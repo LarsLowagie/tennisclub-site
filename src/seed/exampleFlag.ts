@@ -1,10 +1,13 @@
 // Remembers, inside the database itself, that the example content was added, so the seed adds it only
 // ONCE per database (see the top of src/seed/seed.ts for why).
 //
-// It is one row in a small table of its own, public.starter_example_seeded, written with plain SQL
+// It is one row in a small table of its own, public.club_content_added, written with plain SQL
 // over the seed's own database connection. On purpose NOT a Payload collection: Payload's config and
 // migrations never see it, nobody can change it in /admin, and it works the same way as the
 // production marker the build keeps (scripts/lib/marker.mjs).
+//
+// The starter kept its own row in another table (starter_example_seeded). This name is new, so a
+// database that already had the starter's example gets the club's content once.
 //
 // A preview database is a copy of production, so it has this row too and is never seeded again.
 import type { PostgresAdapter } from '@payloadcms/db-postgres'
@@ -12,7 +15,7 @@ import type { Payload } from 'payload'
 
 // Schema-qualified ("public."), like the production marker: the table is always found, whatever
 // search path the database connection uses.
-const TABLE = 'public.starter_example_seeded'
+const TABLE = 'public.club_content_added'
 
 function query(payload: Payload, text: string) {
   return (payload.db as unknown as PostgresAdapter).pool.query(text)
