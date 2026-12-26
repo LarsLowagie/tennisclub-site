@@ -6,6 +6,7 @@ import * as migration_20261004_205526_booking_request_id from './20261004_205526
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261226_201921_remove_example from './20261226_201921_remove_example';
 import * as migration_20261226_202924_court_booking from './20261226_202924_court_booking';
+import * as migration_20261226_203313_lessons_and_trainers from './20261226_203313_lessons_and_trainers';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261226_202924_court_booking.up,
     down: migration_20261226_202924_court_booking.down,
-    name: '20261226_202924_court_booking'
+    name: '20261226_202924_court_booking',
+  },
+  {
+    up: migration_20261226_203313_lessons_and_trainers.up,
+    down: migration_20261226_203313_lessons_and_trainers.down,
+    name: '20261226_203313_lessons_and_trainers'
   },
 ];

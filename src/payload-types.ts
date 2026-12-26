@@ -74,6 +74,8 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    trainers: Trainer;
+    lessons: Lesson;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +90,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    trainers: {
+      lessons: 'lessons';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +101,8 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    trainers: TrainersSelect<false> | TrainersSelect<true>;
+    lessons: LessonsSelect<false> | LessonsSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -353,6 +360,63 @@ export interface Member {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainers".
+ */
+export interface Trainer {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example court-1. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  /**
+   * A few words, for example: Serve and volley.
+   */
+  speciality: string;
+  about: string;
+  lessons?: {
+    docs?: (number | Lesson)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lessons".
+ */
+export interface Lesson {
+  id: number;
+  title: string;
+  /**
+   * The last part of the web address, for example court-1. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  level: 'beginner' | 'improver' | 'competitive';
+  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+  /**
+   * Use the 24-hour clock, for example 18:30.
+   */
+  startTime: string;
+  /**
+   * Use the 24-hour clock, for example 19:30.
+   */
+  endTime: string;
+  /**
+   * In euros, for one lesson. Paid at the clubhouse.
+   */
+  price: number;
+  groupSize: number;
+  summary: string;
+  bring?: string | null;
+  court?: (number | null) | Clinic;
+  trainers: (number | Trainer)[];
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "throttle".
  */
 export interface Throttle {
@@ -408,6 +472,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'bookings';
         value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'trainers';
+        value: number | Trainer;
+      } | null)
+    | ({
+        relationTo: 'lessons';
+        value: number | Lesson;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -566,6 +638,39 @@ export interface BookingsSelect<T extends boolean = true> {
   players?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainers_select".
+ */
+export interface TrainersSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  speciality?: T;
+  about?: T;
+  lessons?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lessons_select".
+ */
+export interface LessonsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  level?: T;
+  day?: T;
+  startTime?: T;
+  endTime?: T;
+  price?: T;
+  groupSize?: T;
+  summary?: T;
+  bring?: T;
+  court?: T;
+  trainers?: T;
   updatedAt?: T;
   createdAt?: T;
 }
