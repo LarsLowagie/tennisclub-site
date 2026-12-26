@@ -118,6 +118,19 @@
       ]
     },
     {
+      "path": "/lessons",
+      "groups": [
+        {
+          "criterion": 3,
+          "steps": [
+            { "selector": "label[for=\"level\"]", "count": 1 },
+            { "selector": "select#level", "count": 1 }
+          ],
+          "fix": "Give the level filter a visible <label> whose for= matches the field's id."
+        }
+      ]
+    },
+    {
       "path": "/about"
     },
     {
