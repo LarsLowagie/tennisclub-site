@@ -3,9 +3,10 @@ import { publicContent } from '../access'
 import { checkUniqueSlug, preventDependentDeletion } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
+// A tennis court: its weekly free hours and its surface. In the code it keeps the name "clinics" from the starter. Its bookable times are in Time Slots.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
+  labels: { singular: 'Court', plural: 'Courts' },
   admin: {
     useAsTitle: 'name',
   },
@@ -45,6 +46,8 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
+    // What the court is made of and whether it has lights: players choose their shoes and their hour by it.
+    { name: 'surface', type: 'text', admin: { description: 'For example: Indoor hard court.' } },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
 
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored

@@ -56,6 +56,8 @@ export const Bookings: CollectionConfig = {
       name: 'note',
       type: 'textarea',
     },
+    // Optional here, because older bookings have none; the booking form asks for it (createBooking.ts).
+    { name: 'players', label: 'Number of players', type: 'number', min: 2, max: 4 },
     // Add new booking fields here.
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
