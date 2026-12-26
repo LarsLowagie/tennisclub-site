@@ -15,7 +15,7 @@ export default function NotFound() {
         title="We could not find that page"
         intro="The link may be mistyped, or the page was moved or removed. Try one of these instead:"
       />
-      <div className="flex flex-wrap gap-3 px-6 sm:px-10 lg:px-14">
+      <div className="flex flex-wrap gap-3">
         <ButtonLink href="/">Go to the home page</ButtonLink>
         <ButtonLink href="/courts" variant="secondary">See the courts</ButtonLink>
       </div>

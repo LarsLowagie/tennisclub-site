@@ -32,7 +32,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
     // focus onto the group (Tab never stops on it); the next Tab then reaches the first open slot.
     <fieldset id="timeSlot" tabIndex={-1} aria-describedby={error ? 'timeSlot-error' : undefined} className="grid min-w-0 scroll-mt-6 gap-3">
       <legend className="mb-3 text-base font-semibold">
-        Choose a time <span className="font-normal text-ink-soft">(required)</span>
+        Choose an hour <span className="font-normal text-ink-soft">(required)</span>
       </legend>
       {error && <FieldError id="timeSlot-error">{error}</FieldError>}
       <ul className="grid gap-3 sm:grid-cols-2">

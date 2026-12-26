@@ -10,16 +10,13 @@ import type { Page } from '@/payload-types'
 import { cn } from '@/lib/utils'
 import { PageTitle } from './PageTitle'
 
-// The same inset as the title panel, so everything below the title lines up with it.
-const INSET = 'px-6 sm:px-10 lg:px-14'
-
 export function PlainPage({ page, children }: { page: Page; children?: ReactNode }) {
   return (
     <article className="pb-6">
       <PageTitle title={page.title} intro={page.intro} />
-      {children && <div className={INSET}>{children}</div>}
+      {children && children}
       {page.body && (
-        <div className={cn('rich-text', INSET, children && 'mt-block')}>
+        <div className={cn('rich-text', children && 'mt-block')}>
           <RichText data={page.body} disableContainer />
         </div>
       )}

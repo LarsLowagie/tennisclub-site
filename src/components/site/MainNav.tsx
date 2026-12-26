@@ -1,7 +1,7 @@
 'use client'
 
-// What this is: the main menu, one list of links. The link of the page you are on gets a navy frame
-// with a solid offset and aria-current, so both sighted users and screen readers know where they are.
+// What this is: the main menu, one list of links. The link of the page you are on gets a green line
+// under it and aria-current, so both sighted users and screen readers know where they are.
 // On a phone the links wrap onto a second row instead of hiding behind a menu button: a few short links
 // fit, and links you can see need no extra tap.
 //
@@ -16,10 +16,10 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '/', label: 'Home' },
   { href: '/courts', label: 'Courts' },
   { href: '/lessons', label: 'Lessons' },
-  { href: '/about', label: 'About' },
+  { href: '/membership', label: 'Membership' },
+  { href: '/about', label: 'The club' },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -49,11 +49,8 @@ export function MainNav({ account = false, loggedIn = false }: { account?: boole
                 href={href}
                 aria-current={current}
                 className={cn(
-                  // The focus ring sits further out than elsewhere, so it clears the open page's offset frame.
-                  'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
-                  current
-                    ? 'framed rounded-control font-bold [--offset-size:4px]'
-                    : 'border-2 border-transparent hover:bg-blue-tint',
+                  'flex min-h-11 items-center px-3 font-semibold text-ink no-underline',
+                  current ? 'border-b-4 border-purple font-bold' : 'border-b-4 border-transparent hover:border-line',
                 )}
               >
                 {label}

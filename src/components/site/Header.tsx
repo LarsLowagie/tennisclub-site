@@ -2,12 +2,9 @@
 // menu straight to the page), the site's name, which always leads home, and the main menu (MainNav).
 // It does not stick to the top while scrolling, so it never covers what the user is reading.
 //
-// What to change for your own site: the little racket mark (any lucide-react icon:
-// https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
-// links are in MainNav.tsx.
+// The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Volleyball } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -45,15 +42,17 @@ export async function Header() {
       >
         Skip to main content
       </a>
-      <header className="border-b border-line">
+      <header className="border-b-2 border-ink">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
+            className="flex min-h-11 items-center gap-3 font-heading text-xl font-bold text-ink no-underline"
           >
-            <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Volleyball aria-hidden="true" className="size-6" strokeWidth={2.25} />
-            </span>
+            {/* The club's mark: a tennis ball, drawn in code. */}
+            <svg viewBox="0 0 32 32" aria-hidden="true" className="size-9 shrink-0">
+              <circle cx="16" cy="16" r="14" className="fill-mint stroke-ink" strokeWidth="2" />
+              <path d="M7 5.5Q15 16 7 26.5M25 5.5Q17 16 25 26.5" className="stroke-ink" strokeWidth="2" fill="none" />
+            </svg>
             {SITE_NAME}
           </Link>
           {/* A sixth menu link only while the optional members' area is on: "My bookings" for a member

@@ -1,44 +1,23 @@
-// What this is: the big opening of the home page: a short line above the title (the tagline), the
-// title, one or two sentences, the main actions and a photo. No slideshow: one clear message and the
-// two things a user comes to do. On a phone the photo goes below the text.
+// What this is: the opening of the home page: a court in the club's green with white lines, the club's
+// name, one sentence and the two things a user comes to do.
 //
-// What to change for your own site: the TAGLINE below. The title, text and photo come from the home
-// page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
-import Image from 'next/image'
+// What to change: the TAGLINE below. The title and text come from the home page's record in /admin, the
+// actions from src/app/(site)/page.tsx.
 import type { ReactNode } from 'react'
+import { CourtDrawing } from './CourtDrawing'
 
-// W4: put your own name in this tagline
 const TAGLINE = 'Courts and lessons on Meadow Lane'
 
-type HeroProps = {
-  title: string
-  text?: string | null
-  actions?: ReactNode
-  image?: { src: string; alt: string; width: number; height: number } | null
-}
-
-export function Hero({ title, text, actions, image }: HeroProps) {
+export function Hero({ title, text, actions }: { title: string; text?: string | null; actions?: ReactNode }) {
   return (
-    <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
+    <section className="on-court -mx-gutter grid items-center gap-block bg-purple px-gutter py-12 text-canvas lg:grid-cols-[1.1fr_1fr] lg:py-16">
       <div className="grid gap-5">
-        <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
-        <h1 className="text-4xl">{title}</h1>
+        <p className="font-semibold text-mint">{TAGLINE}</p>
+        <h1 className="max-w-[12ch] text-4xl">{title}</h1>
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
         {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
       </div>
-      {image && (
-        // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 34rem, 100vw"
-            className="object-cover"
-          />
-        </div>
-      )}
+      <CourtDrawing className="w-full max-lg:max-w-md" />
     </section>
   )
 }

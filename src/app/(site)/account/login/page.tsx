@@ -27,7 +27,7 @@ export default async function LoginPage({ searchParams }: Props) {
 
   return (
     <div className="pb-6">
-      <PageTitle title="Log in" intro="Log in to see the court bookings you made while logged in." tone="blue" />
+      <PageTitle title="Log in" intro="Log in to see the court bookings you made while logged in." />
       <div className="grid max-w-xl gap-block">
         {signedOut && (
           <Notice tone="success" label="Done" role="status">

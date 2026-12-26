@@ -11,9 +11,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Navy with a small solid offset, the course's "framed" look; it presses in when clicked.
-        primary:
-          'border-2 border-ink bg-ink text-canvas shadow-[3px_3px_0_0_var(--color-brand)] hover:bg-link hover:border-link active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+        // The colour of the ball, with ink text: the one action to take. Dark when the mouse is on it.
+        primary: 'border-2 border-ink bg-mint text-ink hover:bg-ink hover:text-canvas',
         secondary:
           'border-2 border-ink bg-canvas text-ink hover:bg-blue-tint active:translate-x-[1px] active:translate-y-[1px]',
         quiet: 'text-ink hover:bg-blue-tint',

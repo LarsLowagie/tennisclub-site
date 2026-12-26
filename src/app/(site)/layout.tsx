@@ -2,20 +2,18 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Barlow, Barlow_Condensed } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { SITE_TITLE } from '@/content/campus-cycle'
 import './globals.css'
 
-// Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
-// built, and serves it from this site itself: no request to Google from the user's browser.
-const hanken = Hanken_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-hanken-grotesk',
-})
+// Barlow and Barlow Condensed, free to share (SIL Open Font Licence). next/font downloads them once,
+// while the site is built, and serves them from this site itself: no request to Google from the user's
+// browser. Only the weights the site uses.
+const barlow = Barlow({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-barlow' })
+const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], display: 'swap', variable: '--font-barlow-condensed' })
 
 export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a

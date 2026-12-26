@@ -63,7 +63,7 @@ export default async function AccountPage() {
 
   return (
     <div className="pb-6">
-      <PageTitle title="My bookings" intro={`You are logged in as ${member.name || member.email}.`} tone="blue" />
+      <PageTitle title="My bookings" intro={`You are logged in as ${member.name || member.email}.`} />
       <div className="grid max-w-3xl gap-block">
         {rows.length === 0 ? (
           <Notice label="No bookings yet">
@@ -76,7 +76,7 @@ export default async function AccountPage() {
               const clinic = typeof slot.clinic === 'object' ? slot.clinic : null
               const past = new Date(slot.startsAt) <= now
               return (
-                <li key={booking.id} className="framed grid gap-2 p-5 offset-mint">
+                <li key={booking.id} className="framed grid gap-2 p-5">
                   <p className="flex flex-wrap items-center gap-3 font-heading text-lg font-extrabold">
                     {formatSlotTime(slot.startsAt)}
                     {/* "Past" in words, not only a colour. */}

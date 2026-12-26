@@ -38,6 +38,8 @@ type BookingFormProps = {
   slots: SlotChoice[]
   // A random code the clinic page makes for this one form (see requestId in src/collections/Bookings.ts).
   requestId: string
+  // The hour the user already chose on the home page, if any: it starts selected.
+  chosenHour?: string
   // The member who is logged in, with the optional members' area on (src/lib/membersArea.ts): their
   // name ('' when their account has none) and their e-mail address, and nothing else. null when the
   // area is off or nobody is logged in, and then the form is the ordinary one.
@@ -74,7 +76,7 @@ async function sendBooking(previous: BookingResult | null, formData: FormData): 
 }
 
 export function BookingForm(props: BookingFormProps) {
-  const { clinic, slots, requestId, member } = props
+  const { clinic, slots, requestId, member, chosenHour = '' } = props
   // state: null at first, then the answer of the last send (only failures come back: a saved booking
   // opens the confirmation page instead).
   const [state, formAction] = useActionState(sendBooking, null)
@@ -82,7 +84,7 @@ export function BookingForm(props: BookingFormProps) {
   // A member who is logged in starts with their own name and e-mail address filled in, and can still
   // change them; without a name on their account the name field stays empty (never the e-mail address).
   // After a send that did not save, what they really typed comes back instead.
-  const values = failed?.values ?? (member ? { ...EMPTY, name: member.name, email: member.email } : EMPTY)
+  const values = failed?.values ?? { ...EMPTY, timeSlot: chosenHour, ...(member && { name: member.name, email: member.email }) }
   const errors: Partial<Record<BookingField, string>> = failed?.errors ?? {}
 
   // After a failed send, move the keyboard focus to the box at the top: a screen reader reads it out,

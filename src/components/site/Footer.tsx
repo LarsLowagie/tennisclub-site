@@ -10,30 +10,31 @@ import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
 const LINKS = [
-  { href: '/about', label: 'About' },
+  { href: '/about', label: 'The club' },
+  { href: '/membership', label: 'Membership' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
 ]
 
 export function Footer() {
   return (
-    <footer className="mt-section bg-blue-tint">
+    <footer className="on-court mt-section bg-ink text-canvas">
       <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
         <div className="grid content-start gap-2">
-          <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">Three courts, lessons for every level, and a clubhouse with coffee.</p>
+          <p className="font-heading text-xl font-bold">{SITE_NAME}</p>
+          <p className="max-w-[32ch] text-canvas/85">Three courts, lessons for every level, and a clubhouse with coffee.</p>
         </div>
         <nav aria-label="Footer" className="grid content-start gap-2">
-          <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
+          <h2 className="text-sm font-bold">More</h2>
           <ul className="grid gap-1">
             {LINKS.map(({ href, label }) => (
               <li key={href}>
-                <Link href={href}>{label}</Link>
+                <Link href={href} className="inline-flex min-h-11 items-center text-canvas">{label}</Link>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="border-t border-line pt-6 text-sm text-ink-soft sm:col-span-2">
+        <p className="border-t border-canvas/40 pt-6 text-sm text-canvas/85 sm:col-span-2">
           {SITE_NAME} is a fictional club, made for the course Building better websites. Personal code: BW-4Y48.
         </p>
       </div>
