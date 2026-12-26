@@ -22,7 +22,7 @@ type FramedCardProps = {
 
 const OFFSETS = { mint: 'offset-mint', purple: 'offset-purple', coral: 'offset-coral', yellow: 'offset-yellow' }
 
-export function FramedCard({ title, href, image, accent = 'mint', headingLevel = 'h3', children, className }: FramedCardProps) {
+export function FramedCard({ title, href, image, accent = 'purple', headingLevel = 'h3', children, className }: FramedCardProps) {
   const Heading = headingLevel
   return (
     <article className={cn('framed grid overflow-hidden', image && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]', OFFSETS[accent], className)}>

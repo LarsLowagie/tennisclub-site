@@ -1,65 +1,44 @@
 /*
- * THE DESIGN TOKENS: every colour, font, size, space and corner of the website, in one place.
+ * THE DESIGN TOKENS: every colour, font, size, space and corner of the website, in one place. Every
+ * component reads them, so one change here reaches every page. Tailwind CSS turns each token into
+ * classes: --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section.
  *
- * To restyle your own site, change these values first. Every component reads them, so one change here
- * reaches every page. Tailwind CSS reads the @theme block below and turns each token into classes:
- * --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section; and so on.
- *
- *   Example 1, change the accent: the solid offset behind framed items and the marker on the page you
- *   are on use --color-brand. Make it coral instead of mint:
- *       --color-brand: var(--color-coral);
- *
- *   Example 2, change the heading font: in src/app/(site)/layout.tsx, load a second font from
- *   next/font/google (for example Fraunces, with variable: '--font-fraunces'), add its .variable to the
- *   <html> className next to the first, then here:
- *       --font-heading: var(--font-fraunces), system-ui, serif;
- *
- * What the groups are for:
- * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
- *   navy: the bright accents mark parts and states; they are never the colour of running text, because
- *   most of them are too light to read on white.
- * - States. success, warning, error and info each have a colour and a light background. A state is
- *   never shown by colour alone: there is always a word too ("Error", "Saved").
- * - Type. Hanken Grotesk (SIL Open Font Licence, free to share) for headings and text. The course
- *   itself uses GT Flexa and Atlas Grotesk, but those fonts are bought, and their licence does not
- *   allow giving them away in a template. Hanken Grotesk was already the course's own back-up font.
- *   Headings are very heavy (800 to 900) to echo GT Flexa Black. If the font cannot load, the browser
- *   uses its own system font. Sizes grow by about a quarter per step; the big ones grow with the
- *   window (clamp). --container-reading keeps lines of text short enough to read (about 68 letters).
- * - Space. Related things sit close together (--spacing-stack); separate groups get much more room
- *   (--spacing-section). --spacing-gutter is the room between the content and the edge of the window.
- * - Shape. Rounded corners, thin navy frames, and a SOLID coloured offset to the right and below a
- *   framed item: never a blurred shadow.
- * - Focus. The blue ring around whatever the keyboard is on. It is never removed: people who use a
- *   keyboard need it to see where they are.
+ * The look comes from a tennis court seen from above.
+ * - Colour. The token names are the starter's; the colours are the club's. "purple" is the green of the
+ *   court, "mint" the yellow of the ball, "coral" the clay, "ink" a dark green for text and lines.
+ *   Running text is always ink: the ball yellow marks actions and is too light to read as text on white.
+ * - States. success, warning, error and info each have a colour and a light background. A state is never
+ *   shown by colour alone: there is always a word too ("Error", "Saved").
+ * - Type. Barlow Condensed for headings, narrow and strong like a scoreboard; Barlow for text.
+ * - Shape. Straight corners and lines, as on a court. No shadows.
+ * - Focus. The ring around whatever the keyboard is on is never removed. On the green court it is
+ *   ball yellow, because the clay red is too dark there.
  */
 
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
+  /* Colour: the court palette */
+  --color-ink: #17352c;
+  --color-ink-soft: #4a6158;
   --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-line: #c3d2ca;
+  --color-link: #8f3517;
+  --color-focus: #8f3517;
+  --color-blue-tint: #eaf2ed;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #d9ef45;
+  --color-mint-tint: #e9f79a;
+  --color-mint-wash: #f5fbd8;
+  --color-purple: #1b6149;
+  --color-purple-tint: #c4e2d5;
+  --color-purple-wash: #e7f3ed;
+  --color-coral: #d9623a;
+  --color-coral-tint: #f6c8b5;
+  --color-coral-wash: #fdeee7;
+  --color-yellow: #efb92c;
+  --color-yellow-tint: #fae3a0;
+  --color-yellow-wash: #fdf5dc;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
@@ -71,12 +50,12 @@
   --color-warning-wash: var(--color-yellow-wash);
   --color-error: var(--color-coral);
   --color-error-wash: var(--color-coral-wash);
-  --color-info: var(--color-link);
+  --color-info: var(--color-purple);
   --color-info-wash: var(--color-blue-tint);
 
-  /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  /* Type: next/font (in layout.tsx) puts the fonts' real names in these variables. */
+  --font-heading: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
   --text-sm: 0.875rem;
@@ -85,14 +64,14 @@
   --text-base--line-height: 1.65;
   --text-lg: 1.25rem;
   --text-lg--line-height: 1.55;
-  --text-xl: 1.5rem;
+  --text-xl: 1.625rem;
   --text-xl--line-height: 1.3;
-  --text-2xl: 1.875rem;
+  --text-2xl: 2.25rem;
   --text-2xl--line-height: 1.2;
   --text-3xl: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
   --text-3xl--line-height: 1.1;
-  --text-4xl: clamp(2.625rem, 1.7rem + 3.9vw, 4.5rem);
-  --text-4xl--line-height: 1.02;
+  --text-4xl: clamp(3rem, 1.8rem + 5vw, 5.75rem);
+  --text-4xl--line-height: 0.95;
 
   --container-page: 74rem;
   --container-reading: 68ch;
@@ -104,9 +83,9 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 2px;
+  --radius-frame: 2px;
+  --radius-panel: 2px;
   --frame-width: 2px;
   --offset-size: 6px;
 
@@ -140,15 +119,35 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: a line all around, and a thicker one on top, like a court with its net at the back. */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
+  border-top: 6px solid var(--offset-color, var(--color-purple));
   border-radius: var(--radius-frame);
   background-color: var(--color-canvas);
-  box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
 }
 
-/* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
+/* The line a page title stands on, with the centre mark of a court's baseline. */
+@utility baseline {
+  position: relative;
+  border-bottom: 3px solid var(--color-ink);
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    height: 0.875rem;
+    background-color: var(--color-ink);
+  }
+}
+
+/* On the green court: light links and a focus ring in the colour of the ball. */
+@utility on-court {
+  --color-focus: var(--color-mint);
+}
+
+/* The colour of a framed item's top line:, offset-yellow... */
 @utility offset-* {
   --offset-color: --value(--color-*);
 }
@@ -171,16 +170,15 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 850;
-    letter-spacing: -0.015em;
+    font-weight: 700;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 900;
+    font-weight: 700;
   }
 
-  /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
+  /* Links are clay red AND underlined: colour alone is not enough for everyone to spot a link. */
   a {
     color: var(--color-link);
     text-decoration-line: underline;

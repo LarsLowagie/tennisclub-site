@@ -18,7 +18,7 @@ export function BookingSubmitButton() {
         type="submit"
         size="lg"
         disabled={pending}
-        className="disabled:cursor-wait disabled:opacity-100 disabled:hover:border-ink disabled:hover:bg-ink"
+        className="disabled:cursor-wait disabled:opacity-100 disabled:hover:bg-mint disabled:hover:text-ink"
       >
         {pending ? 'Saving your booking…' : 'Book this hour'}
       </Button>

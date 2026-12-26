@@ -38,6 +38,21 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      {/* The map: OpenStreetMap's own embed. Its title says what the frame shows, and the link below
+          opens the same map for people who cannot use the frame. The privacy page names this service. */}
+      <section aria-labelledby="map" className="mt-block grid gap-3">
+        <h2 id="map" className="text-2xl">On the map</h2>
+        <p className="max-w-(--container-reading)">The club is made up, so the map shows a real place where it could be: the Blaarmeersen sports park in Ghent.</p>
+        <iframe
+          title="Map of the Blaarmeersen sports park in Ghent"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=3.6760%2C51.0410%2C3.6990%2C51.0520&layer=mapnik&marker=51.0465%2C3.6875"
+          loading="lazy"
+          className="h-80 w-full border-2 border-ink"
+        />
+        <p>
+          <a href="https://www.openstreetmap.org/?mlat=51.0465&mlon=3.6875#map=15/51.0465/3.6875">Open the map on OpenStreetMap</a>
+        </p>
+      </section>
     </PlainPage>
   )
 }

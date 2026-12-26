@@ -6,8 +6,7 @@
 // 2. The example content, only the first time: once a run has added it, the database remembers that
 //    (src/seed/exampleFlag.ts) and later runs skip it, so nothing editors deleted comes back.
 //    `npm run seed -- --again` adds back the missing example records anyway; it never overwrites one.
-// Why this order: a seed that fails (for example on Vercel without a Blob store) still leaves the
-// first editor created, so you can log in to /admin while you fix the rest.
+// Why this order: a seed that fails still leaves the first editor created, so you can log in to /admin.
 import type { Payload } from 'payload'
 import { createFirstAdmin } from '../lib/firstAdmin'
 import { exampleWasAdded, recordExampleAdded } from './exampleFlag'
@@ -21,7 +20,7 @@ export type RunSeedOptions = {
   again?: boolean
   /** false: create only the first editor, no example content (ADD_EXAMPLE_CONTENT in src/seed/seed.ts). */
   addExampleContent?: boolean
-  /** Where to look for VERCEL and BLOB_READ_WRITE_TOKEN; normally process.env. */
+  /** Where to look for VERCEL; normally process.env. */
   env?: Record<string, string | undefined>
 }
 
@@ -61,7 +60,8 @@ export async function runSeed(
     return { example: 'skipped', created: 0, skipped: 0 }
   }
 
-  const result = await seed(payload, { env })
+  // The first run replaces the starter's page texts; --again never overwrites anything.
+  const result = await seed(payload, { replace: !again })
   // Only after a run that finished: a run that stopped halfway is simply run again next time, and then
   // creates only what is still missing.
   await recordExampleAdded(payload)

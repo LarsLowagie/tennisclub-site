@@ -1,290 +1,202 @@
-// The seed: puts the Meadow Lane Tennis Club example content into a new site's database, so the site has real
-// pages and images to show from its very first day.
+// The seed: puts the club's first content into a database, so the site has its pages, courts, hours,
+// lessons and trainers from its first day.
 //
-// It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
-// that in the database (one row in a small table of its own: src/seed/exampleFlag.ts). Every later run
-// reads that note first and adds nothing (src/seed/run.ts):
-// - each production build (scripts/build.mjs) then prints "SEED: skipped (the example content was
-//   added before; your editors' changes are kept)";
-// - `npm run seed` on your own computer does the same.
-// So whatever editors change or delete in /admin stays that way: nothing comes back after a deploy.
-// A preview database is a copy of production, note included, so it is never seeded again either.
+// It runs ONCE PER DATABASE: after a run that finished, src/seed/exampleFlag.ts notes it in the
+// database, and every later run (each production build has one) adds nothing. So whatever editors
+// change or delete in /admin stays that way.
 //
-// `npm run seed -- --again` adds back only the example records that are missing (it looks for each
-// one: pages by slug, images by file name). It never overwrites
-// a record that exists, because an editor may have changed it, and the note stays.
-//
-// The first editor account (from FIRST_ADMIN_EMAIL and FIRST_ADMIN_PASSWORD) is a separate step that
-// runs first, on every run: it is created only when no editor exists yet (src/seed/run.ts).
-//
-// It creates no clinic, no time slots and no bookings: a later exercise in the course asks you to add
-// the clinic yourself in /admin.
-//
-// To replace the example with your own content:
-// - before your first deploy: change the facts in src/content/campus-cycle.ts and the page texts
-//   below; after it, edit the records in /admin instead (the seed does not run again);
-// - each photo is listed in IMAGES (the photo itself goes in src/seed/images, with its source in
-//   SOURCES.md there);
-// - to start from an empty site, set ADD_EXAMPLE_CONTENT to false before your first deploy: the first
-//   editor is still created. After it, delete the example records in /admin (they do not come back).
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import type { CollectionSlug, Payload, Where } from 'payload'
-import { CLUB, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
-import { PlainError } from '../lib/plainError'
+// The first run also replaces the starter's own page texts, which this site had before it became a
+// tennis club (`replace`). `npm run seed -- --again` only adds back what is missing.
+import type { CollectionSlug, Payload } from 'payload'
+import { CLUB, MADE_UP_DATA_NOTICE, SITE_NAME } from '../content/campus-cycle'
+import { SITE_TIME_ZONE } from '../lib/format'
 import { richText } from './richText'
 
-// true: a new site starts with the Meadow Lane Tennis Club example. Set it to false before your first deploy to
-// start from an empty site (only the first editor is created) and add your own content in /admin. After
-// your first deploy, changing it changes nothing: delete the example records in /admin instead (they
-// do not come back).
+// false: only the first editor account is created, no content.
 export const ADD_EXAMPLE_CONTENT = true
-
-// The photos live next to this file, in src/seed/images (their sources and licences: SOURCES.md there).
-const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
-
-// The alt text describes each photo for people who cannot see it (a screen reader reads it out), so it
-// says what is in the picture, not just "a photo".
-const IMAGES = [
-  // The home page's picture.
-  {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
-  },
-  // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
-  {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
-  },
-] as const
-
-// Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
-// the licence, with links where that is possible. The about page ends with these lines (the same facts
-// as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-}
-const CC_BY_SA_4 = {
-  licence: 'CC BY-SA 4.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-}
-const PHOTO_CREDITS = [
-  {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
-    ...CC_BY_SA_4,
-  },
-  {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
-  },
-]
 
 export const PAGES = [
   {
-    title: 'Meadow Lane Tennis Club',
+    title: SITE_NAME,
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The courts open soon".
-    intro:
-      'Meadow Lane Tennis Club is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
-    // rule from the Site facts global.
+    intro: 'Three courts and a clubhouse. Pick a free hour, bring a friend, and play.',
   },
   {
-    title: 'About Meadow Lane Tennis Club',
+    title: 'The club',
     slug: 'about',
-    intro: 'Who we are, what we do and where to find us.',
+    intro: 'A small club where you can get a court this week, whatever your level.',
     body: richText([
-      {
-        paragraph:
-          'Meadow Lane Tennis Club is a fictional bicycle repair service at a college. Two staff members run it.',
-      },
-      { heading: 'Checks and repairs' },
-      // No times here: the clinic's own page shows them from its record, once it is open.
-      {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
-      },
-      { heading: 'Where to find us' },
-      // A link, not the address: the Contact page shows the place from the Site facts global.
-      { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
-      { heading: 'Photo credits' },
-      { paragraph: 'The photos on this site come from Wikimedia Commons:' },
-      {
-        list: PHOTO_CREDITS.map((credit) => [
-          { text: credit.title, url: credit.page },
-          ` by ${credit.photographer}, licence `,
-          { text: credit.licence, url: credit.licenceUrl },
-        ]),
-      },
-      { paragraph: 'Each photo was resized from the original and is shared under its own licence, as listed.' },
+      { heading: 'What we are' },
+      { paragraph: `${SITE_NAME} has three courts and a clubhouse, run by volunteers. We keep it small on purpose: members know each other, and there is nearly always a free hour in the week.` },
+      { heading: 'Your first visit' },
+      { paragraph: ['Book an hour on the ', { text: 'Courts page', url: '/courts' }, ' and come ten minutes early. Someone at the clubhouse shows you the changing rooms and your court.'] },
+      { list: ['No racket yet? Write it in the note when you book, and borrow one of ours.', 'Wear sports shoes with a flat sole. Running shoes with deep grooves damage the courts.', 'Balls are on the shelf at the clubhouse. Put them back when you leave.'] },
+      { heading: 'House rules' },
+      { list: ['Leave the court on time: the next players may be waiting.', 'Sweep Court 3 after you play.', 'Cannot come? Tell us, so someone else can have your hour.'] },
+      { heading: 'A made-up club' },
+      { paragraph: `${SITE_NAME} does not exist. This site was made for the course Building better websites, to show how a small club could let people book a court.` },
+    ]),
+  },
+  {
+    title: 'Membership',
+    slug: 'membership',
+    intro: 'Play as often as you like for one price a year, or come as a guest first.',
+    body: richText([
+      { heading: 'What it costs' },
+      { list: ['Adults: EUR 140 a year.', 'Students and under 18: EUR 70 a year.', 'A family at one address: EUR 290 a year.', 'Guests: EUR 5 per hour, with no membership.'] },
+      { paragraph: 'You pay at the clubhouse. This site never asks for money or a card number.' },
+      { heading: 'What you get' },
+      { list: ['Free hours on all three courts.', 'Lessons at the price on the lesson page. Guests can join a lesson too.', 'A racket to borrow while you look for your own.'] },
+      { heading: 'Not sure yet?' },
+      { paragraph: ['Come and play once as a guest. ', { text: 'Book an hour', url: '/courts' }, ' or ', { text: 'find a lesson for your level', url: '/lessons' }, ', and decide after that.'] },
+      { heading: 'How to join' },
+      { paragraph: ['Tell someone at the clubhouse, or ', { text: 'write to us', url: '/contact' }, '. A membership runs for twelve months from the day you join and does not renew by itself.'] },
     ]),
   },
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about a court or a lesson? Send us an e-mail.',
-    // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
+    intro: 'Ask about a court, a lesson or membership, or cancel an hour you booked.',
     body: richText([
-      { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
-      {
-        paragraph:
-          'This site is a practice project, so the e-mail address above is not a real one: it ends in .example, a name set aside for examples, and nothing sent to it arrives anywhere.',
-      },
+      { heading: 'To cancel an hour' },
+      { paragraph: 'Write to us with your name and the day and time you booked. A volunteer takes the booking out, and the hour is free again for someone else.' },
+      { heading: 'Before you write' },
+      { paragraph: 'This site is a practice project. The e-mail address ends in .example, a name set aside for examples, so nothing sent to it arrives anywhere.' },
     ]),
   },
-  // When you add a field to the booking form or switch on analytics, change this page in /admin too:
-  // the seed never changes a page that exists.
+  // When you add a field to the booking form or another outside service, change this page in /admin too.
   {
     title: 'Privacy',
     slug: 'privacy',
     intro: 'What this site keeps about you, why, who can see it and for how long.',
     body: richText([
       { heading: 'What the booking form saves' },
-      {
-        paragraph:
-          'When you book a time slot, the site saves your name, your e-mail address, the time slot you chose and your note, if you wrote one. It saves them to hold your place.',
-      },
+      { paragraph: 'When you book an hour, the site saves your name, your e-mail address, the hour you chose, the number of players and your note, if you wrote one. It saves them to keep the court for you.' },
       { heading: 'Who can see it' },
-      {
-        paragraph:
-          "Only the site's editors, who log in to /admin. If you have an account on this site, you can also see your own bookings after you log in.",
-      },
+      { paragraph: "Only the site's editors, who log in to /admin." },
       { heading: 'How long it is kept' },
       { paragraph: 'Until an editor deletes it.' },
       { heading: 'Stopping spam' },
-      {
-        paragraph:
-          'When you send a form, the site keeps a scrambled code made from your internet (IP) address, for one hour, to stop anyone who sends forms too often. The address itself is not stored.',
-      },
+      { paragraph: 'When you send a form, the site keeps a scrambled code made from your internet (IP) address, for one hour, to stop anyone who sends forms too often. The address itself is not stored.' },
+      { heading: 'Counting page views' },
+      { paragraph: 'The site uses Vercel Web Analytics to count which pages are opened. It sets no cookies. It never receives your name, your e-mail address or your note. After a booking, your browser remembers until you close the tab that the booking was counted.' },
+      { heading: 'The map' },
+      { paragraph: 'The Contact page shows a map from openstreetmap.org. When it loads, OpenStreetMap receives your internet address.' },
       { heading: 'Cookies' },
-      {
-        paragraph:
-          'This site sets cookies only for people who log in, such as an editor in /admin: one to keep them logged in, and one that remembers the look they chose for /admin.',
-      },
+      { paragraph: 'This site sets cookies only for editors who log in to /admin: one to keep them logged in, and one that remembers the look they chose.' },
       { heading: 'A practice project' },
       { paragraph: MADE_UP_DATA_NOTICE },
     ]),
   },
 ]
 
-// On Vercel, uploaded images must go to a Vercel Blob store: the build machine's own disk is thrown away
-// after the build. Without the store's token there is nowhere to keep them.
-export const NO_BLOB_STORE_MESSAGE =
-  'Images cannot be stored: this Vercel project has no Blob store connected. In Vercel: Storage → Create Storage → Blob (Public), connect it to Production only, with its read-write token (Settings → Environment Variables then lists BLOB_READ_WRITE_TOKEN), then Redeploy.'
+// The courts, each with the hours of its own day.
+const COURTS = [
+  { name: 'Court 1', slug: 'court-1', day: 'Saturday', startTime: '10:00', endTime: '13:00', surface: 'Indoor hard court', summary: 'The court next to the clubhouse. The bounce is even and the light is good, so it suits a first game.' },
+  { name: 'Court 2', slug: 'court-2', day: 'Wednesday', startTime: '19:00', endTime: '21:00', surface: 'Indoor hard court, with lights', summary: 'The evening court, for a game after work or class. The lights go on by themselves.' },
+  { name: 'Court 3', slug: 'court-3', day: 'Sunday', startTime: '10:00', endTime: '12:00', surface: 'Outdoor clay, with lights', summary: 'Our only clay court. The ball bounces higher and slower, so rallies are longer. In heavy rain it is closed.' },
+] as const
+
+const TRAINERS = [
+  { name: 'Nora Claes', slug: 'nora-claes', speciality: 'First lessons and footwork', about: 'Nora started playing at 31 and remembers exactly what is hard at the beginning. In a first lesson you learn one stroke and play a real rally with it.' },
+  { name: 'Idris Maes', slug: 'idris-maes', speciality: 'Serve and doubles', about: 'Idris plays doubles in the regional league. The lessons are short drills followed by points, so you use a new stroke the same evening.' },
+  { name: 'Lotte Peeters', slug: 'lotte-peeters', speciality: 'Match tactics', about: 'Lotte trained juniors for ten years. You play matches, and between games you talk about one decision you could make differently.' },
+] as const
+
+const LESSONS = [
+  { title: 'First strokes', slug: 'first-strokes', level: 'beginner', day: 'Monday', startTime: '18:00', endTime: '19:00', price: 12, groupSize: 6, court: 'court-1', trainers: ['nora-claes'], summary: 'Learn to hit the ball over the net and keep it in. You need no experience.', bring: 'Sports shoes with a flat sole and water. You can borrow a racket.' },
+  { title: 'Rally hour', slug: 'rally-hour', level: 'beginner', day: 'Thursday', startTime: '18:00', endTime: '19:00', price: 12, groupSize: 8, court: 'court-2', trainers: ['nora-claes', 'idris-maes'], summary: 'You know the strokes. Now play longer rallies, with two trainers on the court.', bring: 'Sports shoes with a flat sole and water. You can borrow a racket.' },
+  { title: 'A serve you can trust', slug: 'a-serve-you-can-trust', level: 'improver', day: 'Tuesday', startTime: '19:00', endTime: '20:30', price: 16, groupSize: 6, court: 'court-2', trainers: ['idris-maes'], summary: 'Build a second serve that lands in, so you stop giving points away.', bring: 'Your own racket and water.' },
+  { title: 'Doubles evening', slug: 'doubles-evening', level: 'improver', day: 'Friday', startTime: '19:00', endTime: '20:30', price: 14, groupSize: 8, court: 'court-1', trainers: ['idris-maes', 'lotte-peeters'], summary: 'Where to stand, who takes the middle ball, and how to talk to your partner.', bring: 'Your own racket and water. Come alone or with a partner.' },
+  { title: 'Match play', slug: 'match-play', level: 'competitive', day: 'Thursday', startTime: '19:30', endTime: '21:00', price: 18, groupSize: 4, court: 'court-1', trainers: ['lotte-peeters'], summary: 'Play sets under pressure and work on one tactical choice each week.', bring: 'Your own racket, water and the wish to lose a few points while you learn.' },
+] as const
+
+const WEEKS = 12
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+/**
+ * The start of every hour of a court for the coming weeks, from tomorrow on. The hours are the clock's
+ * in Brussels; the database keeps world time (UTC), one hour behind in winter and two in summer.
+ */
+export function courtHours({ day, startTime, endTime }: { day: string; startTime: string; endTime: string }, from: Date): Date[] {
+  const clock = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', hourCycle: 'h23' })
+  const hours: Date[] = []
+  for (let ahead = 1; ahead <= WEEKS * 7; ahead += 1) {
+    const date = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate() + ahead))
+    if (WEEKDAYS[date.getUTCDay()] !== day) continue
+    for (let hour = Number.parseInt(startTime, 10); hour < Number.parseInt(endTime, 10); hour += 1) {
+      const winter = new Date(date.getTime() + (hour - 1) * 3_600_000)
+      hours.push(Number(clock.format(winter)) === hour ? winter : new Date(winter.getTime() - 3_600_000))
+    }
+  }
+  return hours
+}
 
 export type SeedResult = { created: number; skipped: number }
 
-// Is `stored` the file `wanted`, perhaps under a number Payload added? When a file with the same name
-// is already in the upload folder, Payload saves the new one as clinic-tools-1.jpg (then -2, …),
-// and that is still the clinic photo.
-function sameImage(stored: string | null | undefined, wanted: string): boolean {
-  if (!stored) return false
-  const { name, ext } = path.parse(wanted)
-  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`^${escape(name)}(-\\d+)?${escape(ext)}$`, 'i').test(stored)
-}
-
-/**
- * Adds the Meadow Lane Tennis Club example content that is missing, and leaves everything that exists alone.
- * Returns how many records it created and how many it found already there.
- *
- * `env` is where it looks for VERCEL and BLOB_READ_WRITE_TOKEN (normally process.env; a test can pass
- * its own).
- */
-export async function seed(
-  payload: Payload,
-  { env = process.env }: { env?: Record<string, string | undefined> } = {},
-): Promise<SeedResult> {
+/** Adds the club's content that is missing. With `replace`, the pages and facts that exist get its text too. */
+export async function seed(payload: Payload, { replace = false, now = new Date() }: { replace?: boolean; now?: Date } = {}): Promise<SeedResult> {
   const result: SeedResult = { created: 0, skipped: 0 }
 
-  // overrideAccess: true - the seed is the site's own code, run by the build or by you, not a request
-  // from a user. The access rules (only editors may create content) are for requests; here there is no
-  // logged-in editor to check, so the seed is allowed to create content directly.
-  async function findOne(collection: CollectionSlug, where: Where) {
-    const found = await payload.find({
-      collection,
-      where,
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    return found.docs[0] as { id: number | string } | undefined
+  // overrideAccess: true - the seed is the site's own code, not a request from a user, so there is no
+  // logged-in editor to check.
+  async function find(collection: CollectionSlug, slug: string): Promise<number | undefined> {
+    const found = await payload.find({ collection, where: { slug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true })
+    return found.docs[0]?.id as number | undefined
   }
-
-  // Creates a record only when `existing` is missing. Returns its id either way, so a later record
-  // could link to it.
-  async function keepOrCreate(
-    existing: { id: number | string } | undefined,
-    create: () => Promise<{ id: number }>,
-  ) {
-    if (existing) {
+  // Creates a record only when it is missing, and returns its id either way.
+  async function keepOrCreate(collection: CollectionSlug, slug: string, create: () => Promise<{ id: number }>): Promise<number> {
+    const existing = await find(collection, slug)
+    if (existing !== undefined) {
       result.skipped += 1
-      return Number(existing.id)
+      return existing
     }
-    const record = await create()
     result.created += 1
-    return record.id
+    return (await create()).id
   }
 
-  // 1. Which images are there already? Found by their base name (see sameImage).
-  const existingImages = new Map<string, { id: number | string }>()
-  for (const image of IMAGES) {
-    const { name } = path.parse(image.filename)
-    const candidates = await payload.find({
-      collection: 'media',
-      where: { filename: { contains: name } },
-      limit: 100,
-      depth: 0,
-      overrideAccess: true,
-    })
-    const found = candidates.docs.find((media) => sameImage(media.filename, image.filename))
-    if (found) existingImages.set(image.filename, found)
-  }
-
-  // Before creating anything: on Vercel, an image can only be stored in a Blob store. Stop now, with
-  // nothing created, so the next deploy (with the store connected) starts cleanly.
-  const uploadsImages = existingImages.size < IMAGES.length
-  if (uploadsImages && env.VERCEL && !env.BLOB_READ_WRITE_TOKEN)
-    throw new PlainError(NO_BLOB_STORE_MESSAGE)
-
-  // 2. The images.
-  const imageIds = new Map<string, number>()
-  for (const image of IMAGES) {
-    const id = await keepOrCreate(existingImages.get(image.filename), () =>
-      payload.create({
-        collection: 'media',
-        data: { alt: image.alt },
-        filePath: path.join(IMAGES_FOLDER, image.filename),
-        overrideAccess: true,
-      }),
-    )
-    imageIds.set(image.filename, id)
-  }
-
-  // 3. The pages.
   for (const page of PAGES) {
-    await keepOrCreate(await findOne('pages', { slug: { equals: page.slug } }), () =>
-      payload.create({ collection: 'pages', data: page, overrideAccess: true }),
-    )
+    const existing = await find('pages', page.slug)
+    if (existing !== undefined && replace) {
+      await payload.update({ collection: 'pages', id: existing, data: page, overrideAccess: true })
+      result.created += 1
+    } else {
+      await keepOrCreate('pages', page.slug, () => payload.create({ collection: 'pages', data: page, overrideAccess: true }))
+    }
   }
 
-  // 4. The Site facts: the facts several pages show, kept in one place. A global always "exists" (it
-  // reads as empty until it is first saved), so an empty pricing rule means it was never filled in.
+  // A global always "exists": an empty price rule means it was never filled in.
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0, overrideAccess: true })
-  if (facts.pricingRule) {
-    result.skipped += 1
-  } else {
-    await payload.updateGlobal({
-      slug: 'site-facts',
-      data: { pricingRule: CLUB.pricingRule, place: CLUB.place, email: CLUB.email },
-      overrideAccess: true,
-    })
+  if (replace || !facts.pricingRule) {
+    await payload.updateGlobal({ slug: 'site-facts', data: { ...CLUB }, overrideAccess: true })
     result.created += 1
+  } else {
+    result.skipped += 1
+  }
+
+  for (const court of COURTS) {
+    // The hours belong to a new court only: a court an editor kept has the hours that editor chose.
+    await keepOrCreate('clinics', court.slug, async () => {
+      const created = await payload.create({ collection: 'clinics', data: court, overrideAccess: true })
+      for (const startsAt of courtHours(court, now)) {
+        await payload.create({ collection: 'timeSlots', data: { clinic: created.id, startsAt: startsAt.toISOString(), places: 1 }, overrideAccess: true })
+      }
+      return created
+    })
+  }
+
+  for (const trainer of TRAINERS) {
+    await keepOrCreate('trainers', trainer.slug, () => payload.create({ collection: 'trainers', data: trainer, overrideAccess: true }))
+  }
+  for (const { court, trainers, ...lesson } of LESSONS) {
+    await keepOrCreate('lessons', lesson.slug, async () => {
+      const ids = await Promise.all(trainers.map((slug) => find('trainers', slug)))
+      return payload.create({
+        collection: 'lessons',
+        data: { ...lesson, court: await find('clinics', court), trainers: ids.filter((id) => id !== undefined) },
+        overrideAccess: true,
+      })
+    })
   }
 
   return result
