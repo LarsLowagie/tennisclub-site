@@ -1,4 +1,4 @@
-// One clinic's page, /clinics/<slug>: example task 2, "book a clinic slot". It shows the clinic and
+// One clinic's page, /courts/<slug>: example task 2, "book a clinic slot". It shows the clinic and
 // the booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
@@ -45,14 +45,14 @@ export default async function ClinicPage({ params }: Props) {
   if (!clinic) notFound()
   const payload = await getPayload({ config })
 
-  // The clinic's time slots that have not started yet, earliest first. At most the next 100: the
+  // The clinic's time slots that have not started yet, earliest first. At most the next 12, so the list stays short on a phone: the
   // later ones appear here as the earlier ones pass.
   const upcoming = await payload.find({
     collection: 'timeSlots',
     where: { clinic: { equals: clinic.id }, startsAt: { greater_than: new Date().toISOString() } },
     sort: 'startsAt',
     depth: 0,
-    limit: 100,
+    limit: 12,
     joins: false,
   })
   // The bookings of those slots, in one question to the database. Bookings are private, so this
@@ -92,10 +92,10 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/clinics" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/courts" label="Courts" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
+        intro="Choose an hour and book it here for two to four players."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />
@@ -118,19 +118,19 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About this court</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a time slot</h2>
+            <h2 id="book" className="text-2xl">Book an hour</h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">
-                <p>There are no upcoming time slots yet. Check back soon.</p>
+                <p>There are no free hours yet. Check back soon.</p>
               </Notice>
             ) : allFull ? (
               <Notice tone="warning" label="Fully booked">
-                <p className="font-semibold">Every time slot is full.</p>
+                <p className="font-semibold">Every hour is taken.</p>
                 <p>Check this page again later: a place frees up when someone cancels.</p>
               </Notice>
             ) : (

@@ -74,10 +74,10 @@
       "path": "/"
     },
     {
-      "path": "/clinics"
+      "path": "/courts"
     },
     {
-      "path": "/clinics/{test-clinic}",
+      "path": "/courts/{test-clinic}",
       "groups": [
         {
           "criterion": 3,
@@ -113,7 +113,7 @@
               "textIncludes": "This is a practice project: use made-up details; no one will contact you."
             }
           ],
-          "fix": "Keep the notice \"This is a practice project: use made-up details; no one will contact you.\" in the booking form, above the \"Book this slot\" button."
+          "fix": "Keep the notice \"This is a practice project: use made-up details; no one will contact you.\" in the booking form, above the \"Book this hour\" button."
         }
       ]
     },

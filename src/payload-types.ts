@@ -218,7 +218,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example court-1. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -248,7 +248,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example court-1. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -264,6 +264,10 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  /**
+   * For example: Indoor hard court.
+   */
+  surface?: string | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
     hasNextPage?: boolean;
@@ -281,7 +285,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many groups can book this hour. A court takes 1.
    */
   places: number;
   label?: string | null;
@@ -306,6 +310,7 @@ export interface Booking {
   name: string;
   email: string;
   note?: string | null;
+  players?: number | null;
   /**
    * The member who was logged in when they booked (members' area only).
    */
@@ -531,6 +536,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  surface?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -557,6 +563,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  players?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;
@@ -648,7 +655,7 @@ export interface SiteFact {
    */
   pricingRule: string;
   /**
-   * Where the clinic is. Shown on the Contact page and on the clinic page.
+   * Where the club is. Shown on the Contact page and on the court pages.
    */
   place: string;
   /**

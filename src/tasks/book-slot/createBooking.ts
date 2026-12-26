@@ -18,7 +18,7 @@ import { allowRequest, BOOKING_LIMIT, isTrapFilled } from './guards'
 
 // The fields a user fills in, as text. On any failure they go back to the form, so nothing is lost.
 // repairs: the ids of the repairs the user ticked (W6's repair choice); empty until W6.
-export type BookingValues = { timeSlot: string; name: string; email: string; note: string; repairs?: string[] }
+export type BookingValues = { timeSlot: string; name: string; email: string; note: string; players?: string; repairs?: string[] }
 export type BookingField = Exclude<keyof BookingValues, 'repairs'>
 
 export type BookingResult =
@@ -72,6 +72,7 @@ function readValues(formData: FormData): BookingValues {
     name: read(formData, 'name'),
     email: read(formData, 'email'),
     note: read(formData, 'note'),
+    players: read(formData, 'players'),
     repairs: formData.getAll('repairs').map(String).filter((id) => /^\d+$/.test(id)),
   }
 }
@@ -119,6 +120,9 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
   else if (values.email.length > 254 || !EMAIL.test(values.email)) {
     errors.email = EMAIL_MESSAGE
   }
+
+  // A court takes singles (2) or doubles (up to 4).
+  if (!/^[2-4]$/.test(values.players ?? '')) errors.players = 'Choose 2, 3 or 4 players.'
 
   if (values.note.length > 500) errors.note = 'The note can be at most 500 characters long.'
 
@@ -208,6 +212,7 @@ async function checkAndSave(formData: FormData, context: BookingContext): Promis
         name: values.name,
         email: values.email,
         note: values.note || undefined,
+        players: Number(values.players),
         requestId,
         // The logged-in member, never anything the form sends: only with the members' area on.
         member: membersAreaOn() ? context.member : undefined,

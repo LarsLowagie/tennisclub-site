@@ -1,7 +1,7 @@
 'use client'
 
 // What this is: the clinic's booking form: choose a time, give a name and an e-mail address, add a
-// note if you like, and press "Book this slot". It runs in the browser ('use client'), so it can show
+// note if you like, and press "Book this hour". It runs in the browser ('use client'), so it can show
 // "Saving your booking…" while the server works and point at the problems when a booking was not
 // saved. The checks and the save happen on the server: src/tasks/book-slot/ (see its README.md).
 //
@@ -25,6 +25,7 @@ import { Notice } from '@/components/site/Notice'
 import { SlotPicker, type SlotChoice } from '@/components/site/SlotPicker'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
 import { MADE_UP_DATA_NOTICE } from '@/content/campus-cycle'
 import type { BookingField, BookingResult, BookingValues } from '@/tasks/book-slot/createBooking'
@@ -138,10 +139,23 @@ export function BookingForm(props: BookingFormProps) {
         </div>
 
         <div className="grid gap-2">
+          <Label htmlFor="players">
+            How many players <span className="font-normal text-ink-soft">(required)</span>
+          </Label>
+          <NativeSelect id="players" name="players" required defaultValue={values.players ?? ''} className="scroll-mt-16" {...problem('players')}>
+            <NativeSelectOption value="">Choose</NativeSelectOption>
+            <NativeSelectOption value="2">2 players</NativeSelectOption>
+            <NativeSelectOption value="3">3 players</NativeSelectOption>
+            <NativeSelectOption value="4">4 players</NativeSelectOption>
+          </NativeSelect>
+          {errors.players && <FieldError id="players-error">{errors.players}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
+          <p id="note-hint" className="text-ink-soft">For example, that you want to borrow a racket. At most 500 characters.</p>
           <Textarea
             id="note"
             name="note"
